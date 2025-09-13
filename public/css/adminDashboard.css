@@ -1,0 +1,405 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f7ff;
+}
+
+.dashboard {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #fff;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #b24de9; 
+  margin-bottom: 30px;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  margin: 15px 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu li i {
+  margin-right: 10px;
+  color: #444;
+}
+
+.current-view {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #555;
+}
+
+.view-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.view-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.view-btn i {
+  margin-right: 10px;
+  color: #b24de9;
+}
+
+.upcoming-btn {
+  margin-top: auto;
+  padding: 12px;
+  font-size: 15px;
+  background: #417df7; 
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.datetime {
+  font-size: 14px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info .avatar img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-info .avatar i {
+  font-size: 30px;
+  color: #444;
+}
+
+.timetable-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.timetable-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.teacher-select {
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.add-btn {
+  background: #b24de9;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.timetable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.timetable th,
+.timetable td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.timetable th {
+  background: #f2f2f2;
+}
+.modal-overlay {
+  display: none; 
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+  color: #6a0dad; 
+}
+
+.modal label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.time-fields {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.modal-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#cancelModal {
+  background: #ccc;
+}
+
+.save-btn {
+  background: #6a0dad;
+  color: #fff;
+}
+.dropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  min-width: 120px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+  display: none;
+  z-index: 100;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-menu a:hover {
+  background: #f5f5f5;
+}
+#dashboardSection {
+  padding: 20px;
+  background: #f9fafb; 
+  min-height: 200px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+#pendingLeavesContainer {
+  background: #fff;
+  padding: 20px 24px;
+  border-radius: 10px;
+  box-shadow: 0px 3px 8px rgba(0,0,0,0.08);
+}
+
+#pendingLeavesContainer h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+  border-bottom: 2px solid #4f46e5; 
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+#pendingLeavesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#pendingLeavesList li {
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: #f3f4f6; 
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 15px;
+  color: #444;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#pendingLeavesList li:hover {
+  background: #e0e7ff; 
+  transform: translateY(-2px);
+}
+#approveLeaveSection {
+  padding: 20px;
+  background: #f9fafb; 
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+#approveLeaveSection h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #222;
+  border-left: 4px solid #4f46e5; 
+  padding-left: 10px;
+}
+
+#leaveRequestsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#leaveRequestsList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 15px;
+  color: #333;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+#leaveRequestsList li:hover {
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+#leaveRequestsList button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background 0.2s;
+}
+
+#leaveRequestsList .approve-btn {
+  background: #22c55e; 
+  color: #fff;
+}
+
+#leaveRequestsList .approve-btn:hover {
+  background: #16a34a;
+}
+
+#leaveRequestsList .reject-btn {
+  background: #ef4444; 
+  color: #fff;
+}
+
+#leaveRequestsList .reject-btn:hover {
+  background: #dc2626;
+}
+.avatar {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+#profileDropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  min-width: 140px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+#profileDropdown a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+#profileDropdown a:hover {
+  background: #f5f5f5;
+}

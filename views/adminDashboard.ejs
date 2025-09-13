@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/adminDashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<body>
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <h2 class="logo">Schedule Sync</h2>
+    <ul class="menu">
+      <li id="dashboardMenu"><i class="fa fa-home"></i> Dashboard</li>
+      <li id="calendarMenu"><i class="fa fa-calendar"></i> Calendar</li>
+      <li id="approveLeaveMenu"><i class="fa fa-check-square"></i> Approve Leave</li>
+      <li id="inboxMenu"><i class="fa fa-inbox"></i> Inbox</li>
+    </ul>
+
+    <p class="current-view">Current View</p>
+    <div class="view-buttons">
+      <button class="view-btn"><i class="fa fa-handshake"></i> Meeting</button>
+      <button class="view-btn"><i class="fa fa-cloud"></i> Scheduling</button>
+    </div>
+    <button class="upcoming-btn">Upcoming Event</button>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="datetime">
+        <span class="date">Today <%= new Date().toLocaleDateString() %></span>
+        <span class="time"><%= new Date().toLocaleTimeString() %></span>
+      </div>
+      <div class="user-info">
+        <span>Logged in as <%= user.firstName %> (<%= user.role %>)</span>
+      <div class="avatar dropdown">
+  <% if (user.profilePic) { %>
+    <img src="<%= user.profilePic %>" alt="Profile" id="profilePic">
+  <% } else { %>
+    <i class="fa fa-user-circle" id="profilePic"></i>
+  <% } %>
+
+   <div id="profileDropdown" class="dropdown-menu">
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+      </div>
+    </header>
+
+    <section id="dashboardSection" style="display: block;">
+   
+
+      <div id="pendingLeavesContainer">
+        <h3>Pending Leave Requests (Approved)</h3>
+        <ul id="pendingLeavesList">
+          <li>No approved leave requests yet</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="timetableSection" class="timetable-section" style="display: none;">
+      <div class="timetable-header">
+        <select class="teacher-select">
+          <% teacherEmails.forEach(t => { %>
+            <option value="<%= t.email %>"><%= t.email %></option>
+          <% }) %>
+        </select>
+        <h3>Time Table</h3>
+        <button class="add-btn">Add Time Table Details</button>
+      </div>
+
+      <table class="timetable">
+        <thead>
+          <tr>
+            <th>Days/Time</th>
+            <th>Period 1</th>
+            <th>Period 2</th>
+            <th>Period 3</th>
+            <th>Period 4</th>
+            <th>Period 5</th>
+            <th>Period 6</th>
+            <th>Period 7</th>
+            <th>Period 8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Tuesday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Wednesday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Thursday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Friday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Saturday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div id="adjustModal" class="modal-overlay" style="display: none;">
+      <div class="modal">
+        <h2>Adjust Lecture</h2>
+        <p id="adjustInfo"></p>
+        <label>Select Substitute Teacher</label>
+        <select id="substituteTeacherSelect">
+          <option value="">-- Select Teacher --</option>
+        </select>
+        <ul id="lectureList"></ul>
+        <div class="modal-actions">
+          <button type="button" id="closeAdjustModal">Close</button>
+          <button type="button" id="saveAdjustment">Save Adjustment</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="approveLeaveSection" style="display: none;">
+      <h2>Approve Leave Requests</h2>
+      <ul id="leaveRequestsList"></ul>
+    </section>
+
+    <section id="inboxSection" style="display: none;">
+      <h2>Inbox</h2>
+      <ul id="inboxList">
+        <li>No messages yet</li>
+      </ul>
+    </section>
+
+    <div id="timetableModal" class="modal-overlay" style="display: none;">
+      <div class="modal">
+        <h2>Add Time Table Details</h2>
+        <form id="timetableForm">
+          <input type="hidden" name="email" id="teacherEmail">
+          <label>Day</label>
+          <select name="day" required>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+          </select>
+
+          <label>Lecture Number</label>
+          <select name="lectureNumber" required>
+            <option value="Lecture 1">Lecture 1</option>
+            <option value="Lecture 2">Lecture 2</option>
+            <option value="Lecture 3">Lecture 3</option>
+            <option value="Lecture 4">Lecture 4</option>
+            <option value="Lecture 5">Lecture 5</option>
+          </select>
+
+          <label>Subject Name</label>
+          <input type="text" name="subjectName" placeholder="Enter subject" required>
+
+          <div class="time-fields">
+            <div>
+              <label>Start Time</label>
+              <input type="time" name="startTime" required>
+            </div>
+            <div>
+              <label>End Time</label>
+              <input type="time" name="endTime" required>
+            </div>
+          </div>
+
+          <label>Room Number</label>
+          <input type="text" name="roomNumber" placeholder="Enter room" required>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelModal">Cancel</button>
+            <button type="submit" class="save-btn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  const teacherEmails = <%- JSON.stringify(
+    (teacherEmails || []).map(t => t.email)
+  ) %>;
+</script>
+<!-- <script>
+  const teachers = <%- JSON.stringify(teacherEmails || []) %>;
+  const teacherEmails = teachers.map(t => t.email);
+  console.log("Teachers raw:", teachers);
+  console.log("Teacher emails:", teacherEmails);
+</script> -->
+
+
+
+
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/adminDashboard.js"></script>
+
+
+
+</body>
+</html>

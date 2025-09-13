@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="/css/teacherDashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2 class="logo">Schedule Sync</h2>
+      <ul class="menu">
+        <li><i class="fa fa-home"></i> Dashboard</li>
+        <li id="calendarMenu"><i class="fa fa-calendar"></i> Calendar</li>
+        <li id="approveLeaveMenu"><i class="fa fa-check-square"></i> Approve Leave</li>
+        <li><i class="fa fa-inbox"></i> Inbox <span id="inboxBadge"></span></li>
+      </ul>
+      <p class="current-view">Current View</p>
+      <div class="view-buttons">
+        <button class="view-btn"><i class="fa fa-handshake"></i> Meeting</button>
+        <button class="view-btn"><i class="fa fa-cloud"></i> Scheduling</button>
+      </div>
+      <button class="upcoming-btn">Upcoming Event</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="datetime">
+          <span class="date">Today <%= new Date().toLocaleDateString() %></span>
+          <span class="time"><%= new Date().toLocaleTimeString() %></span>
+        </div>
+        <div class="user-info">
+          <span>Logged in as <%= user.firstName %> (<%= user.role %>)</span>
+         <div class="avatar" id="avatarWrapper">
+  <% if (user.profilePic) { %>
+    <img src="<%= user.profilePic %>" alt="Profile" id="profilePic">
+  <% } else { %>
+    <i class="fa fa-user-circle" id="profilePic"></i>
+  <% } %>
+
+  <div id="profileDropdown" class="dropdown-menu">
+    <button id="logoutBtn">Logout</button>
+  </div>
+</div>
+
+        </div>
+      </header>
+
+      <div id="dashboardContent">
+        <section class="stats-section">
+          <div class="card">
+            <i class="fa fa-calendar-check"></i>
+            <div>
+              <h3><%= totalLectures || 0 %></h3>
+              <p>Total Lectures</p>
+            </div>
+          </div>
+          <div class="card">
+            <i class="fa fa-clock"></i>
+            <div>
+              <h3><%= totalLeft || 0 %></h3>
+              <p>Total Left</p>
+            </div>
+          </div>
+          <div class="card">
+            <i class="fa fa-check-circle"></i>
+            <div>
+              <h3><%= totalDone || 0 %></h3>
+              <p>Total Done</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="box">
+          <h2>Upcoming Adjustments</h2>
+          <% if (upcomingAdjustments && upcomingAdjustments.length > 0) { %>
+            <ul>
+              <% upcomingAdjustments.forEach(adj => { %>
+                <li><%= adj.subjectName %> - <%= adj.day %> (<%= adj.startTime %> - <%= adj.endTime %>)</li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p>No adjustments scheduled yet.</p>
+          <% } %>
+        </section>
+
+        <section class="box">
+          <h2>Today's Schedules</h2>
+          <% if (todaysSchedules && todaysSchedules.length > 0) { %>
+            <ul>
+              <% todaysSchedules.forEach(s => { %>
+                <li><%= s.subjectName %> - <%= s.roomNumber %> (<%= s.startTime %> - <%= s.endTime %>)</li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p>Upcoming soon...</p>
+          <% } %>
+        </section>
+
+        <section class="box">
+          <h2>Adjustment Proposals</h2>
+          <% if (adjustmentProposals && adjustmentProposals.length > 0) { %>
+            <ul>
+              <% adjustmentProposals.forEach(p => { %>
+                <li>
+                  <%= p.subjectName %> - <%= p.day %> (<%= p.startTime %> - <%= p.endTime %>)
+                  <button class="accept-btn" data-id="<%= p._id %>">Accept</button>
+                  <button class="reject-btn" data-id="<%= p._id %>">Reject</button>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p>Not scheduled yet.</p>
+          <% } %>
+        </section>
+      </div>
+
+           <div id="timetableSection" style="display: none;">
+        <h2>Your Timetable</h2>
+        <table class="timetable">
+          <thead>
+            <tr>
+              <th>Days/Time</th>
+              <th>Period 1</th>
+              <th>Period 2</th>
+              <th>Period 3</th>
+              <th>Period 4</th>
+              <th>Period 5</th>
+              <th>Period 6</th>
+              <th>Period 7</th>
+              <th>Period 8</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Monday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Tuesday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Wednesday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Thursday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Friday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Saturday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<section id="inboxSection" class="box" style="display: none;">
+  <h2>Inbox</h2>
+  <ul id="inboxList">
+    <li>No messages yet.</li>
+  </ul>
+</section>
+
+      <section id="leaveFormSection" class="box" style="display: none;">
+        <h2>Apply for Leave</h2>
+        <form id="leaveForm">
+          <div>
+            <label for="leaveDate">Date:</label>
+            <input type="date" id="leaveDate" name="leaveDate" required>
+          </div>
+          <div>
+            <label for="leaveReason">Reason:</label>
+            <textarea id="leaveReason" name="leaveReason" rows="3" required></textarea>
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/teacherDashboard.js"></script>
+</body>
+</html>
